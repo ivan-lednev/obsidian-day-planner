@@ -28,7 +28,7 @@ export function parseTime(asText: string, day: Moment) {
 
   const ampmNormalized = ampm?.toLowerCase().trim();
 
-  if (ampmNormalized === "pm") {
+  if (ampmNormalized === "pm" && parsedHours !== 12) {
     parsedHours += 12;
   } else if (ampmNormalized === "am" && parsedHours === 12) {
     parsedHours = 0;
